@@ -17,3 +17,6 @@ Source prototype; npm registry was inaccessible during creation, so the build an
 ## Future architecture
 
 Use tenant-scoped Supabase schema and server functions for reservations, with atomic overlap prevention, authoritative prices, and idempotency. Only expose safe public fields. n8n routes: /webhook/web3d-events, /webhook/ai-concierge, /webhook/admin-actions. Structured action JSON with explicit consent before transactions. All credentials remain server-side. No paid integrations without explicit authorization.
+
+## Visual revision 0.3
+The public experience now uses photography and scroll-linked 2.5D crossfades rather than procedural WebGL tools, faces or chairs. Gallery arrows select styles (not simulated full rotation). See PHOTOS.md for image sources, replacement filenames and the illustrative nature of the geometry overlay. No changes to the existing local booking/admin workflows. Stock photo download occurs on the free GitHub Actions build; the build does not call any paid API.

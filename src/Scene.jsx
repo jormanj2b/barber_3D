@@ -1,72 +1,37 @@
-import React,{useRef,useMemo,useEffect} from 'react';
-import * as THREE from 'three';
-import {Canvas,useFrame,useThree} from '@react-three/fiber';
-import {Environment,Lightformer,RoundedBox} from '@react-three/drei';
-import {EffectComposer,Vignette,Bloom} from '@react-three/postprocessing';
-import {makeMaterials} from './materials.js';
+import React,{useEffect,useRef} from 'react';
+import {photos} from './photos.js';
 
-const pi=Math.PI;
-function Solid({outline,depth=.09,bevel=.025,material,position,rotation,scale}){const g=useMemo(()=>{const s=new THREE.Shape();outline(s);return new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:4,curveSegments:32,steps:1})},[outline,depth,bevel]);useEffect(()=>()=>g.dispose(),[g]);return <mesh geometry={g} position={position} rotation={rotation} scale={scale} castShadow><meshStandardMaterial {...material}/></mesh>}
-function RBox({size,position,rotation,material,radius=.08}){return <RoundedBox args={size} radius={radius} smoothness={4} position={position} rotation={rotation} castShadow><meshStandardMaterial {...material}/></RoundedBox>}
-function Rod({r=.05,r2=r,length=1,position,rotation,material}){return <mesh position={position} rotation={rotation} castShadow><cylinderGeometry args={[r,r2,length,40]}/><meshStandardMaterial {...material}/></mesh>}
-function Ball({position,scale,material}){return <mesh position={position} scale={scale}><sphereGeometry args={[1,36,24]}/><meshStandardMaterial {...material}/></mesh>}
-function Tube({points,r=.012,material,closed=false}){const g=useMemo(()=>{const c=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),closed,'centripetal');return new THREE.TubeGeometry(c,Math.max(24,points.length*5),r,8,closed)},[points,r,closed]);useEffect(()=>()=>g.dispose(),[g]);return <mesh geometry={g}><meshStandardMaterial {...material}/></mesh>}
-const handle=s=>{s.moveTo(-.14,.12);s.bezierCurveTo(-.28,-.4,-.38,-1.65,-.25,-2.12);s.bezierCurveTo(-.15,-2.34,.19,-2.33,.26,-2.06);s.bezierCurveTo(.36,-1.4,.27,-.3,.14,.12);s.quadraticCurveTo(0,.26,-.14,.12)};
-const blade=s=>{s.moveTo(-.13,-.13);s.lineTo(-.18,.23);s.bezierCurveTo(-.29,.8,-.34,1.5,-.32,2.17);s.quadraticCurveTo(-.3,2.31,-.19,2.34);s.lineTo(.31,2.34);s.quadraticCurveTo(.37,2.3,.37,2.18);s.lineTo(.38,.58);s.quadraticCurveTo(.38,.35,.19,.12);s.lineTo(.12,-.15);s.closePath()};
-const edge=s=>{s.moveTo(.29,.53);s.lineTo(.38,.58);s.lineTo(.37,2.18);s.quadraticCurveTo(.37,2.3,.31,2.34);s.lineTo(.25,2.34);s.lineTo(.29,.53)};
-const tang=s=>{s.moveTo(-.12,.09);s.lineTo(.12,.09);s.bezierCurveTo(.28,-.27,.32,-.54,.19,-.75);s.quadraticCurveTo(.11,-.83,.07,-.7);s.quadraticCurveTo(.19,-.35,-.12,.09)};
-const shear=s=>{s.moveTo(-.09,-.09);s.bezierCurveTo(-.13,.52,-.09,1.42,.02,1.91);s.quadraticCurveTo(.065,2,.1,1.85);s.bezierCurveTo(.22,1.1,.24,.32,.11,-.1);s.closePath()};
-function Razor({m}){return <group rotation={[.1,-.12,-.73]}>
- <group rotation={[0,0,.98]} position={[0,.1,-.07]}><Solid outline={blade} depth={.045} bevel={.012} material={m.damascus}/><Solid outline={edge} depth={.052} bevel={.006} position={[0,0,.006]} material={m.edge}/><Solid outline={tang} depth={.07} bevel={.016} position={[0,.06,0]} material={m.steel}/><Tube points={[[-.2,.35,.062],[-.25,1.0,.062],[-.28,1.75,.062],[-.27,2.23,.062]]} material={m.darkSteel} r={.015}/></group>
- <Solid outline={handle} depth={.18} bevel={.047} material={m.leather}/>
- <Tube points={[[-.13,.02,.231],[-.21,-.5,.231],[-.25,-1.15,.231],[-.24,-1.8,.231],[-.18,-2.08,.231],[.02,-2.17,.231],[.18,-2.02,.231],[.22,-1.45,.231],[.18,-.64,.231],[.12,.02,.231]]} r={.015} material={m.darkSteel}/>
- {Array.from({length:24},(_,i)=>{const y=-.2-i*.077;const x=.18+.045*Math.sin((i/23)*pi);return [-1,1].map(side=><RBox key={side+'-'+i} size={[.045,.014,.015]} radius={.006} position={[side*x,y,.235]} rotation={[0,0,side*.28]} material={m.stitch}/>)})}
- {[-.03,-1.99].map(y=><group key={y} position={[0,y,.235]}><Rod r={.07} length={.028} rotation={[pi/2,0,0]} material={m.darkSteel}/><Ball position={[0,0,.025]} scale={[.042,.042,.018]} material={m.steel}/></group>)}
- </group>}
-function Scissors({m}){return <group rotation={[.03,.12,.84]}>
- {[-1,1].map(side=><group key={side} rotation={[0,0,side*.32]} position={[0,0,side*.065]}><Solid outline={shear} depth={.055} bevel={.012} scale={[side,1,1]} material={m.steel}/><Tube points={[[side*.12,.15,.065],[side*.125,.55,.065],[side*.09,1.25,.065],[side*.025,1.87,.065]]} r={.015} material={m.edge}/><Tube points={[[0,.05,0],[side*.12,-.31,0],[side*.21,-.64,0],[side*.25,-.79,0]]} r={.083} material={m.darkSteel}/><mesh position={[side*.28,-1.04,0]} scale={[.95,1.22,1]}><torusGeometry args={[.28,.063,20,64]}/><meshStandardMaterial {...m.steel}/></mesh><mesh position={[side*.28,-1.04,.006]} scale={[.86,1.17,1]}><torusGeometry args={[.28,.017,12,64]}/><meshStandardMaterial {...m.bronze}/></mesh></group>)}
- <Rod r={.105} length={.21} rotation={[pi/2,0,0]} material={m.steel}/><RBox size={[.11,.02,.012]} radius={.004} position={[0,0,.115]} rotation={[0,0,.55]} material={m.darkSteel}/>
- <Tube points={[[.44,-1.18,0],[.57,-1.4,0],[.71,-1.48,0],[.75,-1.4,0]]} material={m.steel} r={.052}/>
- </group>}
-function gaussian(x,y,cx,cy,sx,sy){return Math.exp(-((x-cx)**2/sx+(y-cy)**2/sy))}
-function sculptGeometry(){const g=new THREE.SphereGeometry(1,112,80);const p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);let taper=1-.24*Math.max(0,-y);let X=x*.79*taper,Y=y*1.04+.13,Z=z*.73;const front=Math.max(0,z)**1.3;let n=.23*gaussian(X,Y,0,.17,.018,.17)+.12*gaussian(X,Y,0,-.05,.037,.032);let eyes=-.115*(gaussian(X,Y,-.29,.34,.04,.018)+gaussian(X,Y,.29,.34,.04,.018));let brows=.075*(gaussian(X,Y,-.27,.47,.055,.018)+gaussian(X,Y,.27,.47,.055,.018));let cheeks=.07*(gaussian(X,Y,-.43,.02,.035,.09)+gaussian(X,Y,.43,.02,.035,.09));let mouth=.07*gaussian(X,Y,0,-.36,.075,.018)-.025*gaussian(X,Y,0,-.37,.06,.002);let chin=.085*gaussian(X,Y,0,-.68,.12,.035);Z+=front*(n+eyes+brows+cheeks+mouth+chin);p.setXYZ(i,X,Y,Z)}g.computeVertexNormals();return g}
-function Head({m,style=0,measure=false}){const sculpt=useMemo(sculptGeometry,[]);useEffect(()=>()=>sculpt.dispose(),[sculpt]);const skin=measure?m.stone:{...m.bronze,color:'#a98e76',roughness:.47};return <group>
- <mesh geometry={sculpt} castShadow><meshStandardMaterial {...skin}/></mesh>
- {[-1,1].map(s=><group key={s}><Ball position={[s*.735,.11,-.04]} scale={[.126,.28,.13]} material={skin}/><Ball position={[s*.79,.11,.035]} scale={[.051,.16,.05]} material={m.darkSteel}/><Tube points={[[s*.13,.39,.68],[s*.24,.405,.66],[s*.36,.39,.59],[s*.46,.35,.49]]} r={.019} material={measure?m.bronze:m.darkSteel}/><Tube points={[[s*.14,.3,.69],[s*.26,.32,.65],[s*.37,.3,.57]]} r={.009} material={m.darkSteel}/></group>)}
- <Tube points={[[-.24,-.34,.64],[-.12,-.37,.72],[0,-.38,.75],[.12,-.37,.72],[.24,-.34,.64]]} r={.011} material={measure?m.bronze:m.darkSteel}/>
- <Rod r={.34} r2={.45} length={.79} position={[0,-.96,-.05]} material={skin}/>
- <Ball position={[0,-1.45,-.07]} scale={[1.18,.39,.58]} material={skin}/>
- <Rod r={.58} r2={.67} length={.13} position={[0,-1.72,0]} material={m.bronze}/>
- {measure?<Measurements m={m}/>:<Hair m={m} style={style}/>}
- </group>}
-function Measurements({m}){const line={...m.gold,emissive:'#9e652b',emissiveIntensity:.22};return <group>
- {[-.38,.01,.35,.72].map((y,j)=><mesh key={y} rotation={[pi/2,0,0]} position={[0,y,0]} scale={[.88-j*.014,.84-j*.014,1]}><torusGeometry args={[1,.006,8,100]}/><meshStandardMaterial {...line}/></mesh>)}
- <Tube points={[[0,-.78,.39],[0,-.5,.62],[0,-.2,.83],[0,.12,.96],[0,.46,.83],[0,.77,.56],[0,1.19,0]]} r={.008} material={line}/>
- {[-1,1].map(s=><Tube key={s} points={[[s*.31,-.73,.37],[s*.51,-.4,.51],[s*.62,.04,.51],[s*.55,.39,.53],[s*.4,.74,.49],[s*.19,1.1,.26]]} r={.009} material={line}/>)}
- <mesh rotation={[0,0,.08]}><torusGeometry args={[1.42,.008,8,120]}/><meshStandardMaterial {...line}/></mesh>
- {Array.from({length:40},(_,i)=>{let a=i/40*2*pi;return <Rod key={i} r={.006} length={i%5===0?.09:.038} rotation={[0,0,a-pi/2]} position={[Math.cos(a)*1.47,Math.sin(a)*1.47,0]} material={m.gold}/>})}
- </group>}
-function Hair({m,style}){const {cap,strands}=useMemo(()=>{const n=style===1?4600:style===2?6600:5600;const cap=new THREE.SphereGeometry(1,72,36,0,2*pi,0,style===1?1.19:1.32);const a=cap.attributes.position;for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const v=Math.max(0,y);a.setXYZ(i,x*.825,y*(style===2?1.18:style===1?1.075:1.13)+.15,z*.785-.025)}cap.computeVertexNormals();let seed=191+style;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};const positions=[];for(let i=0;i<n;i++){const phi=random()*2*pi,theta=Math.acos(1-random()*(style===1?.64:.75));const xx=.825*Math.sin(theta)*Math.cos(phi), yy=(style===2?1.18:style===1?1.075:1.13)*Math.cos(theta)+.15, zz=.785*Math.sin(theta)*Math.sin(phi)-.025;const length=(style===1?.025:style===2?.12:.065)*(random()+.45);const dir=style===1?.2:style===2?1.0:.72;positions.push(xx,yy,zz,xx+length*dir,yy+length*.2,zz-length*.75,xx+length*dir,yy+length*.2,zz-length*.75,xx+length*dir*1.5,yy+length*.1,zz-length*1.6)}const strands=new THREE.BufferGeometry();strands.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));return {cap,strands}},[style]);useEffect(()=>()=>{cap.dispose();strands.dispose()},[cap,strands]);return <><mesh geometry={cap}><meshStandardMaterial {...m.hair}/></mesh><lineSegments geometry={strands}><lineBasicMaterial color={style===2?'#65513d':'#4a382b'} transparent opacity={.57}/></lineSegments></>}
-function Chair({m}){return <group rotation={[0,-.33,0]}>
- <Rod r={.83} r2={.92} length={.13} position={[0,-1.64,0]} material={m.darkSteel}/><Rod r={.79} length={.06} position={[0,-1.56,0]} material={m.edge}/><Rod r={.19} length={.87} position={[0,-1.11,0]} material={m.steel}/><Rod r={.3} length={.35} position={[0,-1.35,0]} material={m.darkSteel}/>
- <RBox size={[1.56,.23,1.3]} radius={.1} position={[0,-.63,0]} material={m.darkSteel}/><RBox size={[1.45,.32,1.19]} radius={.15} position={[0,-.45,.05]} material={m.leather}/>
- <group position={[0,.22,-.55]} rotation={[-.14,0,0]}><RBox size={[1.45,1.6,.35]} radius={.16} material={m.darkSteel}/><RBox size={[1.34,1.5,.35]} radius={.16} position={[0,0,.14]} material={m.leather}/>{[-.44,-.22,0,.22,.44].map(x=><Tube key={x} points={[[x,-.6,.31],[x,-.3,.328],[x,.25,.328],[x,.59,.31]]} r={.009} material={m.stitch}/>)}{[-.35,.05,.44].map((y,i)=>[-.33,0,.33].map(x=><Ball key={i+'-'+x} position={[x,y,.326]} scale={[.027,.027,.014]} material={m.darkSteel}/>))}</group>
- <Rod r={.055} length={.35} position={[-.2,1.19,-.68]} material={m.edge}/><Rod r={.055} length={.35} position={[.2,1.19,-.68]} material={m.edge}/><RBox size={[.8,.35,.26]} radius={.13} position={[0,1.43,-.66]} material={m.leather}/>
- {[-1,1].map(s=><group key={s}><Tube points={[[s*.64,-.61,.42],[s*.83,-.42,.35],[s*.83,-.08,.35],[s*.83,.05,.1],[s*.77,.08,-.5]]} r={.065} material={m.steel}/><RBox size={[.22,.16,1.05]} radius={.075} position={[s*.78,.14,.02]} material={m.leather}/><Tube points={[[s*.55,-.56,.55],[s*.55,-1.09,.96],[s*.45,-1.12,1.15]]} r={.055} material={m.steel}/></group>)}
- <RBox size={[1.05,.12,.55]} radius={.045} position={[0,-1.13,1.06]} rotation={[.12,0,0]} material={m.darkSteel}/>{Array.from({length:8},(_,i)=><RBox key={i} size={[.055,.025,.42]} radius={.01} position={[-.42+i*.12,-1.058,1.06]} material={m.steel}/>)}
- <Tube points={[[.2,-1.05,0],[.74,-.9,.1],[.94,-.86,.13]]} r={.038} material={m.edge}/><Ball position={[.96,-.86,.13]} scale={[.08,.08,.08]} material={m.black}/>
- </group>}
-function Dust(){const points=useRef();const coords=useMemo(()=>{const a=new Float32Array(320*3);for(let i=0;i<a.length;i++){const v=Math.sin(i*78.233)*43758.5453;a[i]=(v-Math.floor(v)-.5)*10}return a},[]);useFrame((_,dt)=>{if(points.current)points.current.rotation.y+=dt*.01});return <points ref={points}><bufferGeometry><bufferAttribute attach="attributes-position" args={[coords,3]}/></bufferGeometry><pointsMaterial color="#dbc7a8" size={.011} transparent opacity={.28} depthWrite={false}/></points>}
-function World({progress,style,reduce,rotation}){const {camera,size}=useThree();const groups=useRef([]),pRef=useRef(0),target=useMemo(()=>new THREE.Vector3(),[]),m=useMemo(makeMaterials,[]);useEffect(()=>()=>m.dispose(),[m]);useFrame(({clock},dt)=>{const p0=THREE.MathUtils.clamp(progress.current,0,3);const p=reduce?Math.round(p0):THREE.MathUtils.damp(pRef.current,p0,6,dt);pRef.current=p;const mobile=size.width<780;const elapsed=reduce?0:clock.elapsedTime;const dist=mobile?7.8:7.4;camera.position.lerp(target.set(Math.sin(p*.8)*.2,.07+Math.sin(p)*.13,dist),1-Math.exp(-dt*5));camera.lookAt(0,0,0);const halfWidth=dist*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*size.width/Math.max(1,size.height);const center=mobile?0:halfWidth*.47;groups.current.forEach((g,i)=>{if(!g)return;const d=i-p;g.position.set(center+d*(mobile?2.7:4.2),mobile?1.12:0,-Math.abs(d)*1.8);const angle=(reduce?0:Math.sin(p*1.6+i*.7)*.35+Math.sin(elapsed*.28+i)*.06)+(i===2?(rotation?.current||0):0);g.rotation.y=reduce?angle:THREE.MathUtils.damp(g.rotation.y,angle,9,dt);g.rotation.z=reduce?0:Math.sin(elapsed*.35+i)*.018;const fit=mobile?Math.min(.86,halfWidth*.47):Math.min(1,halfWidth*.28+.15);g.scale.setScalar(fit*(1-Math.min(.4,Math.abs(d)*.34)));g.visible=Math.abs(d)<1.02})});return <>
- <ambientLight intensity={.32}/>
- <spotLight position={[3,5,4]} intensity={110} color="#ffdfb9" angle={.75} penumbra={1}/>
- <spotLight position={[-4,2,-2]} intensity={80} color="#d1dcdf" angle={.6} penumbra={1}/>
- <spotLight position={[5,2,-5]} intensity={120} color="#d6a365" angle={.7} penumbra={1}/>
- <Environment resolution={128}><Lightformer intensity={3.6} color="#fff3df" position={[2.5,4,3]} rotation={[.65,-.4,0]} scale={[3,6,1]}/><Lightformer intensity={2.2} color="#dce7eb" position={[-4,1,1]} rotation={[0,-pi/2,0]} scale={[1.2,7,1]}/><Lightformer intensity={2.8} color="#e3ae69" position={[4,1,-3]} rotation={[0,2.3,0]} scale={[.8,5,1]}/><Lightformer intensity={.55} color="#c8c3ba" position={[0,-4,2]} rotation={[pi/2,0,0]} scale={[5,4,1]}/></Environment>
- <group ref={g=>groups.current[0]=g}><group position={[.27,.05,-.27]} scale={1.05}><Scissors m={m}/></group><group position={[.05,.42,.2]} scale={.98}><Razor m={m}/></group></group>
- <group ref={g=>groups.current[1]=g}><group scale={1.12}><Head m={m} measure/></group></group>
- <group ref={g=>groups.current[2]=g}><group scale={1.14}><Head m={m} style={style}/></group></group>
- <group ref={g=>groups.current[3]=g}><group scale={1.05}><Chair m={m}/></group></group>
- {!reduce&&<Dust/>}{!reduce&&<EffectComposer multisampling={0}><Bloom intensity={.16} luminanceThreshold={1.25}/><Vignette eskil={false} offset={.12} darkness={.65}/></EffectComposer>}
- </>}
-export default function Scene(props){return <div className="scene" aria-hidden="true"><Canvas dpr={[1,1.5]} camera={{position:[0,0,7.4],fov:36,near:.1,far:60}} gl={{antialias:true,powerPreference:'low-power'}}><World {...props}/></Canvas></div>}
+function clamp(v,a=0,b=1){return Math.min(b,Math.max(a,v))}
+function smooth(v){return v*v*(3-2*v)}
+const styles=['taper','fade','scissor'];
+
+function Photo({id,priority=false}){
+ const photo=photos[id];
+ const fallback=e=>{const img=e.currentTarget;const step=Number(img.dataset.fallback||0);img.dataset.fallback=String(step+1);if(step===0)img.src=photo.url;else if(step===1)img.src=photo.backup;else img.style.visibility='hidden'};
+ return <img key={id} className={'film-image film-image--'+id} src={import.meta.env.BASE_URL+'media/'+id+'.jpg'} alt="" aria-hidden="true" fetchPriority={priority?'high':'low'} decoding="async" referrerPolicy="no-referrer" onError={fallback}/>;
+}
+function Diagram(){return <svg className="profile-diagram" viewBox="0 0 600 780" aria-hidden="true" fill="none" preserveAspectRatio="xMidYMid meet">
+ <g stroke="#d7b487" strokeWidth="1.25" vectorEffect="non-scaling-stroke" opacity=".87">
+ <path d="M150 310 Q120 185 226 114 Q348 55 431 167 L470 283"/>
+ <path d="M160 300 L425 160 L250 409 L423 529 L425 160" strokeDasharray="6 5"/>
+ <path d="M150 310 Q163 395 250 409 Q348 470 423 529"/>
+ <path d="M126 310 H491 M125 410 H475 M425 95 V565" opacity=".5" strokeDasharray="2 6"/>
+ <circle cx="150" cy="310" r="10"/><circle cx="425" cy="160" r="8"/><circle cx="250" cy="409" r="5"/><circle cx="423" cy="529" r="11"/>
+ <path d="M130 102 h32 M130 102 v25 M475 102 h-32 M475 102 v25 M130 600 h32 M130 600 v-25 M475 600 h-32 M475 600 v-25" opacity=".5"/>
+ </g></svg>}
+export default function Scene({progress,style,reduce}){
+ const layers=useRef([]),display=useRef(0);
+ useEffect(()=>{let frame=0,last=performance.now();function draw(now){const dt=Math.min(.064,Math.max(0,(now-last)/1000));last=now;const target=clamp(progress.current,0,3);const p=reduce?Math.round(target):display.current+(target-display.current)*(1-Math.exp(-dt*9));display.current=p;const base=Math.floor(p),blend=base===3?0:smooth(clamp((p-base-.25)/.55));const phase=base+blend;
+ for(let i=0;i<4;i++){const el=layers.current[i];if(!el)continue;const d=i-phase;const opacity=clamp(1-Math.abs(d));el.style.opacity=String(opacity);el.style.visibility=opacity>.005?'visible':'hidden';el.style.transform=reduce?'none':'translate3d('+String(d*5)+'%,0,0) scale('+String(1.025+Math.abs(d)*.045)+')';}
+ frame=requestAnimationFrame(draw)}
+ frame=requestAnimationFrame(draw);return()=>cancelAnimationFrame(frame)},[progress,reduce]);
+ return <div className="scene film-scene" aria-hidden="true">
+ <div className="film-stage">
+ <div className="film-layer film-layer--hero" ref={el=>layers.current[0]=el}><Photo id="ritual" priority/></div>
+ <div className="film-layer film-layer--technique" ref={el=>layers.current[1]=el}><Photo id="technique"/><Diagram/></div>
+ <div className="film-layer film-layer--style" ref={el=>layers.current[2]=el}><Photo id={styles[style]||styles[0]}/></div>
+ <div className="film-layer film-layer--reserve" ref={el=>layers.current[3]=el}><Photo id="chair"/></div>
+ <div className="film-shade"/>
+ </div><div className="film-vignette"/>
+ </div>
+}
