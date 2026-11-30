@@ -20,3 +20,6 @@ Use tenant-scoped Supabase schema and server functions for reservations, with at
 
 ## Visual revision 0.3
 The public experience now uses photography and scroll-linked 2.5D crossfades rather than procedural WebGL tools, faces or chairs. Gallery arrows select styles (not simulated full rotation). See PHOTOS.md for image sources, replacement filenames and the illustrative nature of the geometry overlay. No changes to the existing local booking/admin workflows. Stock photo download occurs on the free GitHub Actions build; the build does not call any paid API.
+
+## Visual revision 0.4
+Editorial photographic composition: main portrait, secondary profile, foreground tools, three service values, photographic style thumbnails, refined booking form and admin palette. The browser uses local JPG assets created by the existing prebuild script. To replace stock photographs with the custom campaign, upload the six optimized JPGs to public/media/ (ritual.jpg, technique.jpg, taper.jpg, fade.jpg, scissor.jpg, chair.jpg). The prebuild script retains those assets. Until then the design uses the existing stock sources. No model renders or paid APIs. Visual QA and deployment are separate from source changes.
