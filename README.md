@@ -32,3 +32,6 @@ The hero contains the original ritual-tools photograph, followed by two separate
 
 ## 0.6 daylight editorial layout
 Original approved assets with a neutral white-balance SVG correction (not a physical relighting). The geometry chapter now uses a different adult portrait with illustrative white construction lines. The home preview panels use integrated photography and text. No paid services.
+
+## 0.7 approved hero tools
+The hero now uses the exact tools composition extracted from the approved visual reference, without its UI. Full scissor blades and razor remain visible with responsive contain framing; the existing neutral color treatment and other photos remain unchanged.
