@@ -3,7 +3,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const smooth=v=>v*v*(3-2*v);
 const styles=['taper','fade','scissor'];
 function Photo({id,variant='',priority=false}){
- return <img key={id} className={'film-image film-image--'+id+' '+variant} src={import.meta.env.BASE_URL+'media/'+id+'.jpg'} alt="" aria-hidden="true" fetchPriority={priority?'high':'low'} decoding="async"/>;
+ return <img key={id} className={'film-image film-image--'+id+' '+variant} src={import.meta.env.BASE_URL+'media/'+id+'.jpg?v=campaign-041'} alt="" aria-hidden="true" fetchPriority={priority?'high':'low'} decoding="async"/>;
 }
 export default function Scene({progress,style,reduce}){
  const layers=useRef([]),display=useRef(progress.current);
