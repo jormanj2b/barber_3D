@@ -23,3 +23,6 @@ The public experience now uses photography and scroll-linked 2.5D crossfades rat
 
 ## Visual revision 0.4
 Editorial photographic composition: main portrait, secondary profile, foreground tools, three service values, photographic style thumbnails, refined booking form and admin palette. The browser uses local JPG assets created by the existing prebuild script. To replace stock photographs with the custom campaign, upload the six optimized JPGs to public/media/ (ritual.jpg, technique.jpg, taper.jpg, fade.jpg, scissor.jpg, chair.jpg). The prebuild script retains those assets. Until then the design uses the existing stock sources. No model renders or paid APIs. Visual QA and deployment are separate from source changes.
+
+## Visual revision 0.4.1
+The six approved original campaign photographs are now committed as optimized local JPEGs. The build validates the local images and no longer downloads stock photographs. The gallery and hero use only these assets.

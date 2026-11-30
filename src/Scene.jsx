@@ -1,11 +1,9 @@
 import React,{useEffect,useRef} from 'react';
-import {photos} from './photos.js';
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const smooth=v=>v*v*(3-2*v);
 const styles=['taper','fade','scissor'];
 function Photo({id,variant='',priority=false}){
- const photo=photos[id];const fallback=e=>{const img=e.currentTarget;const step=Number(img.dataset.fallback||0);img.dataset.fallback=String(step+1);if(step===0)img.src=photo.url;else if(step===1)img.src=photo.backup;else img.style.visibility='hidden'};
- return <img key={id} className={'film-image film-image--'+id+' '+variant} src={import.meta.env.BASE_URL+'media/'+id+'.jpg'} alt="" aria-hidden="true" fetchPriority={priority?'high':'low'} decoding="async" referrerPolicy="no-referrer" onError={fallback}/>;
+ return <img key={id} className={'film-image film-image--'+id+' '+variant} src={import.meta.env.BASE_URL+'media/'+id+'.jpg'} alt="" aria-hidden="true" fetchPriority={priority?'high':'low'} decoding="async"/>;
 }
 export default function Scene({progress,style,reduce}){
  const layers=useRef([]),display=useRef(progress.current);

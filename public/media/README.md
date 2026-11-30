@@ -1,2 +1,2 @@
-# UMBRAL photography
-Place custom campaign JPEG files here: ritual.jpg, technique.jpg, taper.jpg, fade.jpg, scissor.jpg, chair.jpg. The prebuild script preserves existing JPG files and only obtains stock fallbacks for missing files.
+# Approved UMBRAL campaign
+Six local optimized JPEGs, sourced from the approved generated campaign. See ../../PHOTOS.md. The build fails if an asset is missing or invalid; no generic fallback is used.
