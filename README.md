@@ -26,3 +26,6 @@ Editorial photographic composition: main portrait, secondary profile, foreground
 
 ## Visual revision 0.4.1
 The six approved original campaign photographs are now committed as optimized local JPEGs. The build validates the local images and no longer downloads stock photographs. The gallery and hero use only these assets.
+
+## 0.5 editorial landing
+The hero contains the original ritual-tools photograph, followed by two separate image-led preview panels and a direct booking panel. All six campaign JPEGs retain their original color; no warm CSS filter is applied. Versioned filenames avoid reuse of older cached imagery. Existing gallery, appointments and admin sandbox remain intact.

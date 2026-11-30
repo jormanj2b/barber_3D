@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 const ids=['ritual','technique','taper','fade','scissor','chair'];
 for(const id of ids){
- const bytes=await readFile(new URL('../public/media/'+id+'.jpg',import.meta.url));
+ const bytes=await readFile(new URL('../public/media/campaign-05-'+id+'.jpg',import.meta.url));
  if(bytes.length<1000||bytes[0]!==255||bytes[1]!==216||bytes.at(-2)!==255||bytes.at(-1)!==217)throw Error('Invalid campaign JPEG: '+id);
  console.log('Verified local campaign photo:',id,bytes.length,'bytes');
 }

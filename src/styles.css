@@ -63,3 +63,46 @@
 @media(min-width:781px) and (max-width:1100px){.hero .hero-copy{width:48%}.hero-values{padding:18px 4vw}.hero-values button{gap:12px;padding:3px 12px}.hero-values svg{width:32px;height:32px}}
 @media(max-width:780px){.top{padding:16px 5vw}.top-actions{gap:8px}.top nav{display:none}.brand{font-size:17px;letter-spacing:.17em}.top-actions .outline{min-height:38px;font-size:10px}.lang{font-size:12px}.atelier-film .film-stage{height:57svh;inset:0 0 auto;width:100%}.atelier-film .film-layer{inset:0}.atelier-film .hero-portrait{top:7%;left:11%;width:74%;height:86%;object-fit:contain}.atelier-film .hero-analysis{right:-6%;top:13%;width:41%;height:57%;opacity:.47}.atelier-film .hero-tools{left:5%;bottom:-8%;width:95%;height:33%;object-position:center 60%}.atelier-film .film-shade{background:linear-gradient(0deg,#15120f 0%,#15120f15 35%,transparent 83%,#15120f88)}.atelier-film .film-vignette{display:none}.atelier-film .technique-portrait,.atelier-film .style-portrait{right:0;top:3%;width:100%;height:96%;object-fit:contain}.technique-frame{right:12%;top:13%;width:76%;height:71%}.atelier-film .atelier-chair{right:0;top:0;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(0deg,transparent,#000 25%);-webkit-mask-image:linear-gradient(0deg,transparent,#000 25%)}.chapter{padding:47svh 6vw 76px;min-height:100svh;align-items:flex-end}.hero{display:block;padding:45svh 6vw 36px}.hero .hero-copy,.editorial{width:100%;max-width:none;padding:19px 0;background:linear-gradient(180deg,#15120fd9,#15120ffa);text-shadow:none}.hero h1{font-size:clamp(47px,11.5vw,76px);max-width:13ch}.hero .lead{max-width:32ch;font-size:17px}.hero-actions{gap:10px}.hero-actions .cta{min-height:46px}.hero-values{position:relative;left:auto;right:auto;bottom:auto;grid-template-columns:1fr;padding:0;margin-top:10px;min-height:auto;background:#15120ff0}.hero-values button{border-right:0;border-bottom:1px solid #b4936530;padding:13px 2px;gap:16px}.hero-values svg{width:29px;height:29px}.hero-values strong{font-size:21px}.hero-values small{margin-top:3px;font-size:10px}.form{padding:14px}.progress{right:9px;top:34%}.concierge{bottom:10px;right:10px}.booking{padding-top:47svh}.catalog-item strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.atelier-film .film-layer{transform:none!important;will-change:auto}}
+
+/* 0.5: reference-led editorial landing, neutral photographs, separate preview panels. */
+:root{--bg:#121212;--fg:#f5eee5;--muted:#c9c5bf;--gold:#d2aa76;--line:#6b6257}
+html,body{background:#121212}
+.top{background:linear-gradient(180deg,rgba(12,12,12,.92),rgba(12,12,12,0));padding:22px 6vw 25px}
+.atelier-film,.atelier-film .film-stage{background:#121212}
+.atelier-film .film-image,.ritual-photo,.preview-photo,.catalog-thumb img,.recommend-photo{filter:none!important;mix-blend-mode:normal!important}
+.atelier-film .film-shade{background:linear-gradient(90deg,#121212 0%,#121212d9 19%,#12121235 36%,transparent 52%),linear-gradient(0deg,#121212d9,transparent 16%,transparent 89%,#12121266)}
+.atelier-film .film-vignette{background:radial-gradient(ellipse at 58% 45%,transparent 48%,#08080840 95%)}
+.atelier-film .hero-tools{inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;object-position:50% 57%;mask-image:linear-gradient(90deg,transparent,#000 25%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.chapter:not(.hero) .editorial{background:linear-gradient(90deg,#121212f5,#121212ba 72%,transparent)}
+#chapter-0.hero{display:block;position:relative;padding:0;min-height:100svh;background:#121212;pointer-events:auto}
+.ritual-banner{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(480px,64svh,760px);padding:102px 5.5vw 65px;overflow:hidden;background:#111}
+.ritual-photo{position:absolute;inset:0 0 0 auto;width:74%;height:100%;object-fit:cover;object-position:50% 57%;z-index:-2;mask-image:linear-gradient(90deg,transparent 0%,#000 24%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}
+.ritual-banner:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#111 0%,#111111d9 22%,#11111135 40%,transparent 57%),linear-gradient(0deg,#11111165,transparent 14%,transparent 86%,#11111135)}
+.hero .hero-copy{position:relative;width:46%;max-width:680px;padding:0;background:none;text-shadow:none}
+.hero .ritual-label{display:flex;align-items:center;gap:22px;font-size:13px;margin-bottom:20px;letter-spacing:.2em}
+.ritual-label:after{content:"";display:block;width:clamp(35px,6vw,95px);height:1px;background:#b9ae9d}
+.hero h1{font-size:clamp(57px,6.55vw,110px);max-width:none;line-height:.94;letter-spacing:-.055em;margin:0 0 22px}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .lead{font-size:clamp(16px,1.4vw,22px);line-height:1.45;max-width:34ch;margin-bottom:25px;color:#f0ebe3}
+.hero .hero-actions{margin:0}
+.hero-actions .cta,.booking-preview .cta{border:1px solid #c6a16f;background:#d1ac7a;color:#16120e;min-height:48px;padding:13px 23px;letter-spacing:.12em;display:inline-flex;align-items:center;justify-content:space-between;gap:25px}
+.hero-actions .cta:hover,.booking-preview .cta:hover{background:#e7c798}
+.ritual-previews{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,38fr) minmax(0,20fr);border-top:1px solid #72634e;min-height:clamp(275px,36svh,410px);background:#141414}
+.ritual-preview{min-width:0;position:relative;display:grid;grid-template-columns:54% minmax(0,1fr);overflow:hidden;border-right:1px solid #72634e}
+.ritual-preview:last-child{border-right:0}
+.preview-photo{display:block;width:100%;height:100%;min-height:280px;object-fit:cover;object-position:50% 30%;align-self:stretch}
+.technique-preview .preview-photo{object-position:50% 34%}
+.preview-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:28px clamp(16px,2vw,35px);background:linear-gradient(130deg,#181818,#111)}
+.preview-copy .eyebrow{font-size:11px;letter-spacing:.15em;margin-bottom:12px}
+.preview-copy h2{font-size:clamp(26px,2.45vw,44px);line-height:1.06;letter-spacing:-.035em;font-weight:400;max-width:none;margin:0 0 15px}
+.preview-copy p{color:#d0ccc5;font-size:clamp(13px,1.08vw,17px);line-height:1.5;margin:0 0 24px}
+.preview-link{border:0;border-bottom:1px solid #b5a898;background:none;color:#f5eee5;padding:0 0 10px;display:inline-flex;gap:13px;align-items:center;text-transform:uppercase;font-size:11px;letter-spacing:.12em;text-align:left}
+.preview-link:hover{color:var(--gold)}
+.booking-preview{display:flex}
+.booking-preview .preview-copy{width:100%;padding:28px clamp(16px,2vw,30px)}
+.reserve-heading{display:flex;gap:12px;align-items:center;margin-bottom:20px;color:#f5eee5}
+.reserve-heading svg{width:clamp(32px,3.1vw,48px);height:auto;flex:none}
+.reserve-heading h2{font-family:Arial,Helvetica,sans-serif;line-height:1.3;font-size:clamp(15px,1.25vw,20px);text-transform:uppercase;letter-spacing:.12em;margin:0}
+.booking-preview .cta{font-size:clamp(10px,.85vw,13px);letter-spacing:.08em;gap:10px;padding:12px 14px;width:100%}
+@media(min-width:781px) and (max-width:1100px){.hero .hero-copy{width:48%}.hero h1{font-size:clamp(45px,6.2vw,72px)}.ritual-previews{grid-template-columns:40fr 37fr 23fr}.ritual-preview{grid-template-columns:44% minmax(0,1fr)}.preview-copy{padding:20px 14px}.preview-copy h2{font-size:clamp(22px,2.5vw,32px)}.preview-copy p{font-size:13px}.reserve-heading{gap:8px}}
+@media(max-width:780px){.top{padding:16px 5vw}.ritual-banner{display:block;min-height:auto;padding:clamp(280px,44svh,440px) 6vw 34px}.ritual-photo{inset:0 0 auto;width:100%;height:clamp(300px,48svh,480px);object-fit:cover;object-position:50% 56%;mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%)}.ritual-banner:after{background:linear-gradient(180deg,#11111160,transparent 20%,transparent 38%,#111 58%);display:none}.hero .hero-copy{width:100%;padding:0;max-width:none;background:none}.hero h1{font-size:clamp(43px,10vw,78px);line-height:1.02}.hero h1 span{white-space:normal}.hero .lead{font-size:17px}.hero .ritual-label{margin-bottom:15px}.ritual-previews{grid-template-columns:1fr;min-height:0}.ritual-preview{border-right:0;border-bottom:1px solid #72634e;grid-template-columns:44% minmax(0,1fr);min-height:225px}.preview-photo{min-height:225px;max-height:300px}.preview-copy{padding:22px 16px}.preview-copy h2{font-size:clamp(26px,6vw,36px)}.preview-copy p{font-size:14px;margin-bottom:18px}.booking-preview{min-height:0}.booking-preview .preview-copy{padding:25px 6vw 30px}.booking-preview .cta{width:auto;min-width:200px}.reserve-heading h2{font-size:18px}.chapter:not(.hero) .editorial{background:linear-gradient(180deg,#121212d9,#121212fa)}.atelier-film .film-shade{background:linear-gradient(0deg,#121212,transparent 40%,transparent 85%,#12121255)}}
