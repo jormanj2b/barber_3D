@@ -1,2 +1,19 @@
-# barber_3D
-Immersive 3D barbershop experience — JB Studio
+# barber_3D — UMBRAL / Barber Atelier
+
+Fictional concept demo for JB Studio. Independent public repository, no paid APIs or services. Spanish/English. Four procedural 3D chapters, GSAP/Lenis scroll timeline, catalog, rule-based concierge, local bookings, and a public test dashboard with agenda, CRM, price editing, cash register and simulated event log.
+
+## Run locally
+
+Node 22. `npm install`, `npm run dev`. To build: `npm run build`.
+
+## GitHub Pages (public repo, free)
+
+In Settings > Pages > Build and deployment, select GitHub Actions. Run the Build and deploy demo workflow and check the deployment. No paid plans, API keys or subscriptions are required.
+
+## Current limitations
+
+Source prototype; npm registry was inaccessible during creation, so the build and browser render are not verified. The concierge uses deterministic rules, not AI. Bookings and edits persist only in localStorage for one browser; never enter real customer data. No actual authentication, Supabase, n8n, emails, WhatsApp, photo analysis, CAPTCHA, or real external transactions are connected. Admin is a clearly labeled sandbox. PDF printing is browser-local. 3D geometry is stylized and requires visual QA; map and full inventory/cash ledger not implemented. No existing portfolio files changed.
+
+## Future architecture
+
+Use tenant-scoped Supabase schema and server functions for reservations, with atomic overlap prevention, authoritative prices, and idempotency. Only expose safe public fields. n8n routes: /webhook/web3d-events, /webhook/ai-concierge, /webhook/admin-actions. Structured action JSON with explicit consent before transactions. All credentials remain server-side. No paid integrations without explicit authorization.
