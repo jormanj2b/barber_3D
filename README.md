@@ -29,3 +29,6 @@ The six approved original campaign photographs are now committed as optimized lo
 
 ## 0.5 editorial landing
 The hero contains the original ritual-tools photograph, followed by two separate image-led preview panels and a direct booking panel. All six campaign JPEGs retain their original color; no warm CSS filter is applied. Versioned filenames avoid reuse of older cached imagery. Existing gallery, appointments and admin sandbox remain intact.
+
+## 0.6 daylight editorial layout
+Original approved assets with a neutral white-balance SVG correction (not a physical relighting). The geometry chapter now uses a different adult portrait with illustrative white construction lines. The home preview panels use integrated photography and text. No paid services.
